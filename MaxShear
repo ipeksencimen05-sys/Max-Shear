@@ -50,6 +50,13 @@ if st.button("Calculate"):
 
     ax.plot(x12, y12)
     ax.plot(x23, y23)
+    ax.plot(x13, y13)
 
+    ax.set_xlabel("Normal Stress (σ)")
+    ax.set_ylabel("Shear Stress (τ)")
+    ax.axhline(0)
+    ax.axvline(0)
+    ax.set_aspect('equal')
 
-stress_analysis_3D()
+    st.pyplot(fig)
+
