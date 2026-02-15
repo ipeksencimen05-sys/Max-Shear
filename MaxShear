@@ -1,0 +1,63 @@
+import numpy as np
+
+def stress_analysis_3D():
+
+    print("Enter stress components (MPa):")
+
+    sx  = float(input("σx = "))
+    sy  = float(input("σy = "))
+    sz  = float(input("σz = "))
+    txy = float(input("τxy = "))
+    tyz = float(input("τyz = "))
+    txz = float(input("τxz = "))
+
+    # Stress tensor
+    sigma = np.array([
+        [sx,  txy, txz],
+        [txy, sy,  tyz],
+        [txz, tyz, sz ]
+    ])
+
+    # Eigenvalues & eigenvectors
+    eigvals, eigvecs = np.linalg.eig(sigma)
+
+    # Sort descending
+    idx = np.argsort(eigvals)[::-1]
+    eigvals = eigvals[idx]
+    eigvecs = eigvecs[:, idx]
+
+    s1, s2, s3 = eigvals
+
+    # Maximum shear
+    tau_max = (s1 - s3) / 2
+
+    print("\n--- RESULTS ---")
+
+    print("\nPrincipal Stresses (MPa):")
+    print("σ1 =", round(s1,4))
+    print("σ2 =", round(s2,4))
+    print("σ3 =", round(s3,4))
+
+    print("\nMaximum Shear Stress (MPa):")
+    print("τmax =", round(tau_max,4))
+
+    print("\nPrincipal Plane Normals (θn direction cosines):")
+
+    for i in range(3):
+        n = eigvecs[:, i]
+        print(f"\nPrincipal direction {i+1}:")
+        print("nx =", round(n[0],4),
+              "ny =", round(n[1],4),
+              "nz =", round(n[2],4))
+
+        # Optional: angles with axes
+        theta_nx = np.degrees(np.arccos(n[0]))
+        theta_ny = np.degrees(np.arccos(n[1]))
+        theta_nz = np.degrees(np.arccos(n[2]))
+
+        print("θnx =", round(theta_nx,2), "deg",
+              "θny =", round(theta_ny,2), "deg",
+              "θnz =", round(theta_nz,2), "deg")
+
+
+stress_analysis_3D()
